@@ -1,6 +1,6 @@
-# 📖 Welcome to the ROS 2 Mower Wiki
+# 📖 Welcome to the OmniMow-App Wiki
 
-Welcome to the official documentation for the **ROS 2 Mower** ecosystem and the companion **Flutter Control Dashboard**. 
+Welcome to the official documentation for the **OmniMow_App**. 
 
 This wiki contains guides, hardware documentation, software architecture details, and step-by-step instructions for getting your mower and mobile app up and running.
 
@@ -27,7 +27,7 @@ Information about the physical platform and embedded systems:
 
 ### 💻 Software Stack & ROS 2 Architecture
 Details on the mower-side software pipeline:
-* **Core Repository:** [worx-ros2-mower](https://github.com/Ragsie/worx-ros2-mower)
+* **Core Repository:** [OmniMow](https://github.com/Ragsie/OmniMow)
 * **Middleware & Communication:** `rosbridge_suite` WebSockets on port `9090`.
 * **Perception & Vision:** Camera feeds, WebRTC streaming, and YOLO object detection pipelines.
 * **Path Planning & State Machine:** Nav2 integration, dock/undock routines, and autonomous mowing logic.
