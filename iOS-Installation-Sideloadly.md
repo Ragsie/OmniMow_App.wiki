@@ -15,7 +15,7 @@ Because the app is in active alpha development and not distributed through Apple
 ## 🚀 Step-by-Step Installation
 
 1. **Download the iOS Package:**
-   * Go to the [Releases](https://github.com/Ragsie/worx-ros2-mower/releases) section.
+   * Go to the [Releases](https://github.com/Ragsie/OmniMow_App/releases) section.
    * Download the latest `ios-app.zip` (or `.ipa` package).
 
 2. **Open Sideloadly & Connect Device:**
