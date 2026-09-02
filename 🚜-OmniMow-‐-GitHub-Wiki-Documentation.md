@@ -1,4 +1,3 @@
-# 🚜 OmniMow - GitHub Wiki Documentation
 
 Welcome to the official **OmniMow** Wiki! This documentation is designed to help developers, DIY enthusiasts, and beta testers set up, configure, and maintain the OmniMow mobile application and integrate it seamlessly with their ROS 2-powered robotic lawnmowers.
 
