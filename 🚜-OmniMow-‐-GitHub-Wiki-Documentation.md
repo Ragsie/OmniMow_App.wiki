@@ -10,6 +10,6 @@ Use the sidebar navigation below to explore different topics:
 2. [[Installation & Sideloading Guide]] – How to install on Android & iOS
 3. [[API & WebSocket Telemetry Schema]] – Comprehensive JSON dictionary for Port 8000
 4. [[WebRTC YOLO Live Stream Configuration]] – Low-latency video setup on Port 8889
-5. [[Fleet Management & Multi-Mower Setup]] – Managing multiple mower profiles locally
+5. [[Fleet Management & Multi Mower Setup]] – Managing multiple mower profiles locally
 
 ---
