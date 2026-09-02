@@ -1,6 +1,6 @@
 # 🤖 Android Installation Guide
 
-This guide describes how to download and install the latest build of the ROS 2 Mower Dashboard on your Android device.
+This guide describes how to download and install the latest build of the OmniMow_App Dashboard on your Android device.
 
 ---
 
@@ -13,8 +13,8 @@ This guide describes how to download and install the latest build of the ROS 2 M
 ## 🚀 Step-by-Step Installation
 
 1. **Download the APK:**
-   * Navigate to the [Releases](https://github.com/Ragsie/worx-ros2-mower/releases) page on your Android phone's browser.
-   * Under the latest release, download `app-release.apk`.
+   * Navigate to the [Releases](https://github.com/Ragsie/OmniMow_App/releases) page on your Android phone's browser.
+   * Under the latest release, download `.apk`.
 
 2. **Allow Installation from Unknown Sources:**
    * Open your downloaded APK file.
