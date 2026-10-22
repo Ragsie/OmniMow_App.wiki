@@ -31,6 +31,6 @@ How it works:
 When you check by hand, the app also shows "Local: v… (build) | GitHub: v… (build)" and "OmniMow is up to
 date!" if there is nothing new.
 
-> ⚠️ The repository the updater checks is set in `lib/services/update_service.dart`
-> (`repoOwner`, `repoName`). It currently points to `Ragsie/app_test`, not `Ragsie/OmniMow_App`. See
-> [Known issues](Known-Issues).
+> The repository the updater checks is set in `lib/services/update_service.dart` (`repoOwner`,
+> `repoName`) and is `Ragsie/OmniMow_App`. A new version is only found if its release (with the `.apk`)
+> is published there. See [Known issues](Known-Issues#release-builds-and-the-updater-use-different-repositories).
