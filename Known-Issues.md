@@ -27,13 +27,3 @@ The mower's default drying time is 2 hours (7,200 s), the app's slider starts at
 counts down its own timer from the moment it saw the rain stop. The mower only gets the app's value when
 you move the slider. Until then the app's banner and the mower's own timer can disagree.
 
-## The README is out of date
-| README says | Actually |
-|-------------|----------|
-| Auto-discovery scans "FastAPI port 8000" | Port **9000** (8000 is rosbridge) |
-| "Pulsing GPS beacon", "centimeter-accurate RTK-GPS", "Loss of RTK fix" alert | OmniMow has no GPS. The position comes from visual SLAM, and there is no RTK alert |
-| Telemetry "every second" | Every **2 seconds** |
-| Links to `INSTALL.md`, `omnimow_full_navimow_overhaul-v10.md`, `all_code_english_consolidated-v12.md` | These files are not in the repository |
-| "Latest release" badge for `Ragsie/OmniMow` | The app's releases are in `Ragsie/OmniMow_App` |
-| CI badge URL ends in `badge.badge.svg` | Should be `badge.svg` |
-| "OpenMow" robotic backend | The backend is OmniMow's own `app_backend` |
