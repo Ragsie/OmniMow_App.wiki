@@ -47,6 +47,11 @@ Main packages: `web_socket_channel`, `http`, `provider`, `shared_preferences`, `
   `sendCommand()` can also send `{"command": "start" | "stop" | "home" | "auto_map"}` over the WebSocket,
   but the UI uses the REST calls.
 * **Timeouts:** WebSocket handshake 10 s, commands 15 s, zones 10 s, calibration poll 4 s.
+* **Reconnect:** when the handshake fails or the WebSocket drops, `RosService._scheduleReconnect()`
+  retries the same mower after 2, 4, 8 and 16 s, then every 30 s. `disconnect()` or connecting to another
+  mower stops the retries.
+* **Notifications** are initialized in `main()` (`await notificationService.init()`) before `runApp()`,
+  for Android and iOS.
 
 ## Mower API used by the app
 
@@ -65,7 +70,8 @@ All on `http://<mower-ip>:9000` (the mower's `app_backend`, FastAPI):
 | POST | `/api/schedule/rain_delay` | Rain delay |
 | POST | `/api/schedule/skip_delay` | Skip the rain delay |
 
-Plus `ws://<mower-ip>:8889/webrtc` for the [live camera](Live-Camera) (not provided by the mower yet).
+Plus `ws://<mower-ip>:8889/webrtc`, the signaling WebSocket of the mower's `video_stream` service, for
+the [live camera](Live-Camera) (WebRTC; the app's offer has a receive-only video transceiver).
 
 The full mower API is in the mower wiki: [App and API](https://github.com/Ragsie/OmniMow/wiki/App-and-API).
 
