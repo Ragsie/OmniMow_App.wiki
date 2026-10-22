@@ -27,20 +27,6 @@ The mower's default drying time is 2 hours (7,200 s), the app's slider starts at
 counts down its own timer from the moment it saw the rain stop. The mower only gets the app's value when
 you move the slider. Until then the app's banner and the mower's own timer can disagree.
 
-## The calibration dialog says "10 x 7 squares"
-**Where:** `_showCalibrationDialog()` in `lib/main.dart`
-The board has 10 × 7 **inner corners**, which is 11 × 8 squares.
-
-## Auto-discovery only scans /24 networks
-**Where:** `lib/screens/connection_screen.dart`
-Only the last part of the address (`.1`-`.254`) is scanned. On a larger network (e.g. `10.0.0.0/16`) the
-mower may not be found; add it by hand. Every `172.x` address counts as private, not only
-`172.16`-`172.31`.
-
-## The app does not reconnect by itself
-When the WebSocket drops (WiFi lost, mower restarted), the app stays disconnected until you connect
-again from **Settings → Manage Mowers** or restart the app.
-
 ## The README is out of date
 | README says | Actually |
 |-------------|----------|
