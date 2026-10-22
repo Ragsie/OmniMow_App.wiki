@@ -1,5 +1,19 @@
 # Building from source
 
+## Branches and builds
+
+The app's development happens in `Ragsie/app_test`. According to its `CHANGELOG.md`:
+
+| Repository / branch | App name | Application ID | Use |
+|---------------------|----------|----------------|-----|
+| `Ragsie/app_test`, branch **`realease`** | **OmniMow** | `com.omnimow.app` | The release build, with the newest fixes (live video, notifications, reconnect) |
+| `Ragsie/app_test`, branch `main` | `omnimow-test` | `com.omnimow.test` | Test build; can be installed next to the release build |
+| `Ragsie/OmniMow_App` | OmniMow | `com.omnimow.app` | The public repository the in-app updater checks |
+
+The workflow (`.github/workflows/main.yml`) runs on pushes to **`main`**, on **`v*` tags** and **by hand**.
+A push to `realease` does not start a build: start it by hand under **Actions → OmniMow Android & iOS
+Build → Run workflow**, branch `realease`, or push a `v*` tag from that branch.
+
 ## Requirements
 
 * [Flutter](https://docs.flutter.dev/get-started/install) **stable** channel, with a Dart SDK that
@@ -76,8 +90,9 @@ dart run flutter_launcher_icons
 
 ## CI/CD: the release pipeline
 
-`.github/workflows/build.yml` runs on every push to `main`, on tags `v*` and by hand
-(*workflow_dispatch*):
+The workflow (`.github/workflows/build.yml` in `OmniMow_App`, `.github/workflows/main.yml` in `app_test`)
+runs on every push to `main`, on tags `v*` and by hand (*workflow_dispatch*). It publishes its release in
+the repository it runs in:
 
 | Job | Runner | Does |
 |-----|--------|------|
@@ -86,7 +101,7 @@ dart run flutter_launcher_icons
 
 | Trigger | Release tag | Files |
 |---------|-------------|-------|
-| Push to `main` | `latest` (rolling, replaced on every push) | `OmniMow-latest-android.apk`, `OmniMow-latest-ios-unsigned.zip` |
+| Push to `main`, or a manual run | `latest` (rolling, replaced on every run) | `OmniMow-latest-android.apk`, `OmniMow-latest-ios-unsigned.zip` |
 | Tag `v1.2.3` | `v1.2.3` | `OmniMow-v<version>-<build>.apk`, `OmniMow-v<version>-<build>-ios-unsigned.zip` |
 
 ### Repository secrets for a signed APK
