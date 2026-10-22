@@ -4,13 +4,15 @@ The app shows **local notifications** on the phone for important events. They ar
 itself from the telemetry it receives, so they only arrive **while the app is running and connected to
 the mower**. There is no push service.
 
-> ⚠️ **Notifications probably do not appear in the current version.** `NotificationService.init()`, which
-> initializes the notification plugin and asks for permission on Android 13+, is never called anywhere
-> in the app. The fix is one line in `main()`: `await notificationService.init();`. See
-> [Known issues](Known-Issues).
+The app sets up notifications when it starts and asks for permission the first time:
 
-Once that is fixed, Android 13+ asks for notification permission on first start. If you decline, allow it
-later in Android's settings: **Apps → OmniMow → Notifications**.
+* **Android 13+:** allow notifications when asked. If you declined, allow them later in Android's
+  settings: **Apps → OmniMow → Notifications**.
+* **iOS:** allow alerts, badges and sounds when asked (later: **Settings → OmniMow → Notifications**).
+  Alerts also show as a banner while the app is open.
+
+> Builds older than the `realease` branch never initialized the notification plugin and had no iOS
+> support, so they showed no notifications. See [Known issues](Known-Issues#fixed-on-the-realease-branch).
 
 ## Alerts
 
@@ -27,7 +29,4 @@ Each alert can be turned on or off in **Settings → Push Notifications**.
 
 Each alert fires once per event and fires again the next time the event happens.
 
-Notifications use the Android channel **"Robot Alerts"** with high importance.
-
-> iOS: the notification plugin is currently only set up for Android, so iOS gets no notifications.
-> See [Known issues](Known-Issues).
+On Android, notifications use the channel **"Robot Alerts"** with high importance.
