@@ -20,6 +20,7 @@ local WiFi. No cloud and no account are needed.
 | **Schedule** | Weekly mowing days, start time and duration |
 | **Rain delay** | How long to wait for the lawn to dry after rain |
 | **Notifications** | Low battery, mower stuck, rain, camera calibration, docking and charging |
+| **Live camera** | The mower's camera with the AI detections, over WebRTC (local network or VPN) |
 | **Nerd metrics** | Blade current/RPM/power, BMS voltage/current/temperature, charge cycles, CPU, RAM, SLAM position |
 | **Camera calibration** | Status of the stereo calibration and a "Recalibrate" button |
 | **Multiple mowers** | Save several mowers and switch between them |
@@ -49,7 +50,7 @@ local WiFi. No cloud and no account are needed.
 12. [App architecture](App-Architecture): code layout, data flow and the mower API the app uses
 
 ### Help
-13. [Known issues](Known-Issues): what does not work yet
+13. [Known issues](Known-Issues): what does not work yet, and what has been fixed
 14. [Troubleshooting](Troubleshooting)
 
 ---
@@ -57,7 +58,8 @@ local WiFi. No cloud and no account are needed.
 ## Requirements
 
 * An OmniMow mower with the software from the [OmniMow repository](https://github.com/Ragsie/OmniMow)
-  installed and running (the `app_backend` container on **port 9000**).
+  installed and running (the `app_backend` container on **port 9000**, and `video_stream` on **port 8889**
+  for the live camera).
 * The phone and the mower on **the same local network**.
 * Android 5.0+ (API 21) or iOS (installed by sideloading).
 
@@ -65,7 +67,8 @@ local WiFi. No cloud and no account are needed.
 
 | Repository | Contents |
 |------------|----------|
-| **[OmniMow_App](https://github.com/Ragsie/OmniMow_App)** | This app |
+| **[OmniMow_App](https://github.com/Ragsie/OmniMow_App)** | This app (public, the in-app updater checks its releases) |
+| **app_test** (private) | Development of the app. Branch `realease` is the release build with the newest fixes, see [Building from source](Building-from-Source#branches-and-builds) |
 | **[OmniMow](https://github.com/Ragsie/OmniMow)** | The mower software (ROS 2, Docker, AI) including the `app_backend` the app talks to |
 | **[export_setup](https://github.com/Ragsie/export_setup)** | Training and export of the mower's AI model |
 
