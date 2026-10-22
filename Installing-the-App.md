@@ -1,11 +1,14 @@
 # Installing the app
 
 The app is not in Google Play or the App Store. It is published on the
-[GitHub releases page](https://github.com/Ragsie/OmniMow_App/releases) of the app repository.
+[GitHub releases page](https://github.com/Ragsie/OmniMow_App/releases) of the app repository. The newest
+fixes (live video, notifications, automatic reconnect) are built from the `realease` branch of
+`Ragsie/app_test` and published on that repository's releases page; see
+[Building from source](Building-from-Source#branches-and-builds).
 
 | Release | Tag | Files |
 |---------|-----|-------|
-| **Rolling development build**, rebuilt on every push to `main` | `latest` | `OmniMow-latest-android.apk`, `OmniMow-latest-ios-unsigned.zip` |
+| **Rolling development build**, rebuilt on every push to `main` (or a manual run) | `latest` | `OmniMow-latest-android.apk`, `OmniMow-latest-ios-unsigned.zip` |
 | **Stable release**, built from a version tag | `v1.2.3` | `OmniMow-v<version>-<build>.apk`, `OmniMow-v<version>-<build>-ios-unsigned.zip` |
 
 ## Android
@@ -38,7 +41,7 @@ Apple ID, for example with [Sideloadly](https://sideloadly.io/) or [AltStore](ht
 With a free Apple ID the app must be re-signed every 7 days. Sideloadly/AltStore can do that for you.
 
 > On iOS the app's update check opens the releases page in the browser instead of installing an update.
-> Local notifications are currently only set up for Android (see [Known issues](Known-Issues)).
+> Allow notifications when iOS asks on first start.
 
 ## Build it yourself
 
