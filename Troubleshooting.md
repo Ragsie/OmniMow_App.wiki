@@ -18,7 +18,8 @@
   refused, …).
 * Test from a PC on the same network: open `http://<mower-ip>:9000/docs` in a browser.
 * The mower's IP changed: give it a fixed IP in your router, delete the old entry and add it again.
-* After WiFi loss or a mower restart, tap **Connect** again (the app does not reconnect by itself).
+* After WiFi loss or a mower restart, the app reconnects by itself (after 2, 4, 8, 16 s, then every
+  30 s). To try right away, tap **Connect**. Older builds do not reconnect by themselves.
 
 ## Buttons do nothing / "Could not reach the mower"
 
@@ -52,19 +53,29 @@ The app gets no answer from `GET /api/calibration`. Check the connection and `ap
 
 ## No notifications
 
-See [Known issues](Known-Issues#notifications-are-never-initialized). Also check that the alert is turned
-on in **Settings → Push Notifications** and allowed in the phone's settings, and remember that
-notifications only arrive while the app is running and connected.
+* Check that the alert is turned on in **Settings → Push Notifications** and that notifications are
+  allowed for OmniMow in the phone's settings.
+* Notifications only arrive while the app is running and connected to the mower.
+* Builds older than the `realease` branch show no notifications at all (see
+  [Known issues](Known-Issues#fixed-on-the-realease-branch)).
 
 ## Updates
 
 | Problem | Fix |
 |---------|-----|
-| "API Error (404). Is the repo name correct?" | The updater checks the wrong repository. See [Known issues](Known-Issues#the-in-app-updater-checks-the-wrong-repository). Install the new APK by hand from the releases page |
+| "API Error (404). Is the repo name correct?" | The updater cannot read the releases of `Ragsie/OmniMow_App` (older builds check `Ragsie/app_test`, which is private). Install the new APK by hand from the releases page |
+| "OmniMow is up to date!" although there is a new build | The new release was published in another repository than `OmniMow_App`. See [Known issues](Known-Issues#release-builds-and-the-updater-use-different-repositories) |
 | "App not installed" when updating | The new APK is signed with a different key. Uninstall and reinstall (saved mowers are lost) |
 | Android blocks the install | Allow "Install unknown apps" for OmniMow (or your browser) |
 | iOS app stops opening after 7 days | Free Apple ID: re-sign it with Sideloadly/AltStore |
 
 ## Live camera is black
 
-The mower has no camera stream service yet. See [Live camera](Live-Camera).
+| Check | How |
+|-------|-----|
+| Same network | The stream only works on the mower's local network or over a VPN (the mower has no STUN/TURN server) |
+| `video_stream` runs on the mower | `docker compose -f ~/omnimow/system_setup/docker-compose.yml ps video_stream`, and its log: `... logs -f video_stream` should say `App connected from <phone-ip>` and `WebRTC connection to <phone-ip>: connected` |
+| The app build asks for video | The log says `Offer from ... has no video section`: the app is older than the `realease` fix (2026-10-22). Update the app |
+| Port 8889 reachable | From a PC on the same network: `curl -i http://<mower-ip>:8889/webrtc` should answer (a WebSocket error is fine; "connection refused" is not) |
+| A camera image exists | **"No camera image"** in the video: `stereo_vision` is down or waiting for its [calibration](Camera-Calibration) |
+| Boxes missing | `depth_fusion` is not running or has no model, or the overlay is off (`OMNIMOW_STREAM_OVERLAY=false`) |
