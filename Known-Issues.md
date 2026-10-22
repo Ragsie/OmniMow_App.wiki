@@ -3,25 +3,6 @@
 Things in the current app (and its README) that do not match what the code or the mower actually does.
 Each entry says where the problem is and how it could be fixed.
 
-## Notifications are never initialized
-**Where:** `lib/services/notification_service.dart`, `lib/main.dart`
-`NotificationService.init()` initializes `flutter_local_notifications` and asks for permission on
-Android 13+, but nothing calls it. The alerts are then shown on an uninitialized plugin, so they
-probably never appear.
-**Fix:** add `await notificationService.init();` in `main()` before `runApp()`.
-
-## No notifications on iOS
-**Where:** `lib/services/notification_service.dart`
-Only `AndroidInitializationSettings` and `AndroidNotificationDetails` are set. iOS needs
-`DarwinInitializationSettings` and `DarwinNotificationDetails` too.
-
-## The in-app updater checks the wrong repository
-**Where:** `lib/services/update_service.dart`
-`repoName = "app_test"`, so the app looks for releases in `Ragsie/app_test` instead of
-`Ragsie/OmniMow_App`, where CI publishes them. The update check fails ("API Error (404). Is the repo name
-correct?") or finds the wrong releases.
-**Fix:** `static const String repoName = "OmniMow_App";`
-
 ## The live camera has nothing to connect to
 **Where:** `lib/services/live_feed.dart`
 The app connects to `ws://<mower-ip>:8889/webrtc`, but the mower's Docker stack has no service on port
