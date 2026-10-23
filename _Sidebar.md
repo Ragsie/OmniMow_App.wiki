@@ -12,6 +12,7 @@
 * [Notifications](Notifications)
 * [Nerd metrics](Nerd-Metrics)
 * [Settings and app updates](Settings-and-App-Updates)
+* [Mower software updates](Mower-Software-Updates)
 * [Live camera](Live-Camera)
 
 **For developers**
