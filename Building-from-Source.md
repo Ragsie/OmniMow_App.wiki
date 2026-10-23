@@ -8,6 +8,7 @@ The app's development happens in `Ragsie/app_test`. According to its `CHANGELOG.
 |---------------------|----------|----------------|-----|
 | `Ragsie/app_test`, branch **`realease`** | **OmniMow** | `com.omnimow.app` | The release build, with the newest fixes (live video, notifications, reconnect) |
 | `Ragsie/app_test`, branch `main` | `omnimow-test` | `com.omnimow.test` | Test build; can be installed next to the release build |
+| `Ragsie/app_test`, branch `dev` | `omnimow-test` | `com.omnimow.test` | Development: [mower software updates](Mower-Software-Updates) from the app. Build it by hand (**Run workflow**, branch `dev`) or merge it into `main` |
 | `Ragsie/OmniMow_App` | OmniMow | `com.omnimow.app` | The public repository the in-app updater checks |
 
 The workflow (`.github/workflows/main.yml`) runs on pushes to **`main`**, on **`v*` tags** and **by hand**.
