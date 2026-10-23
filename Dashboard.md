@@ -5,7 +5,7 @@ float on top of it on frosted "glass" cards.
 
 ```
 ┌──────────────────────────────────────────────┐
-│ My OmniMow   📶 82%   💧            ⚙️        │  ← app bar: name, WiFi, rain, settings
+│ My OmniMow   📶 82%   💧         ⬇️ ⚙️        │  ← app bar: name, WiFi, rain, update, settings
 │ ┌──────────────┐  ┌───────────────────────┐  │
 │ │ 🔋 87 %      │  │ ● Camera calibrated    │  │  ← status pills
 │ └──────────────┘  └───────────────────────┘  │
@@ -29,6 +29,7 @@ float on top of it on frosted "glass" cards.
 | **Name** | The connected mower's name |
 | **WiFi icon + %** | The mower's WiFi signal (from the mower, not the phone). Full/2 bars/1 bar/off at ≥75 %, ≥45 %, >0 % and 0 % |
 | **💧 / ⏳** | 💧 rain detected, ⏳ rain delay active (the lawn is drying) |
+| **⬇️** (update icon) | Only shown when a new mower software release is waiting (green dot) or being installed (blue dot). Opens the update dialog, see [Mower software updates](Mower-Software-Updates) |
 | **⚙️** | [Settings](Settings-and-App-Updates) |
 
 ## Status pills
