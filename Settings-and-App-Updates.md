@@ -6,12 +6,16 @@ Open **Settings** with the ⚙️ icon on the dashboard. All settings are stored
 |---------|---------|-------------|
 | **Fleet Connection** | Manage Mowers | Opens the Fleet Connection Manager: connect, scan, add and delete mowers. See [Connecting to a mower](Connecting-to-a-Mower) |
 | **Theme Settings** | System Default / Light Mode / Dark Mode | System follows the phone's setting |
-| **Push Notifications** | Six alert switches | See [Notifications](Notifications) |
+| **Push Notifications** | Seven alert switches | See [Notifications](Notifications) |
 | **Rain Sensor Settings** | Rain delay slider (0-120 min) | Drying time after rain. Also sent to the mower. See [Schedule and rain delay](Schedule-and-Rain-Delay) |
 | **Updates & About** | Check for App Updates | Checks GitHub for a newer app version right away |
+| | Mower Software | The mower's software version. Tap it to see a new release and install it on the mower. See [Mower software updates](Mower-Software-Updates) |
 | | Om & Anerkendelser (About & Acknowledgements) | Credits and a donation link |
 
 ## App updates
+
+This section is about updating **the app**. Updating **the mower** is described in
+[Mower software updates](Mower-Software-Updates).
 
 The app checks for a new version **by itself** when the dashboard (or, with saved mowers, the connection
 screen) opens, and when you tap **Check for App Updates**.
