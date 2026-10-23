@@ -69,6 +69,17 @@ The app gets no answer from `GET /api/calibration`. Check the connection and `ap
 | Android blocks the install | Allow "Install unknown apps" for OmniMow (or your browser) |
 | iOS app stops opening after 7 days | Free Apple ID: re-sign it with Sideloadly/AltStore |
 
+## Mower software updates
+
+| Problem | Fix |
+|---------|-----|
+| No "Mower update available" although there is a new release | The mower checks every hour: tap **Check now** in **Settings → Mower Software**. The release must be published (not a draft or pre-release) in the mower repository, and the app must be connected |
+| "Mower Software: Unknown" | The mower software is too old for updates from the app, or it has not checked yet. Update the mower once by hand (mower wiki: Installation → Updating the software) |
+| "The mower is busy - stop it or wait until it is docked" | The update is refused while the mower mows or drives |
+| "Could not check for updates" | The mower has no internet, there is no release yet, or the repository is private without a GitHub token on the mower |
+| "Mower update failed" | The dialog shows the reason. Details on the mower: `/var/log/omnimow-update.log`. See the mower wiki: Troubleshooting → Software updates |
+| The app loses the connection during the update | Expected: the mower restarts its services at the end. The app reconnects by itself |
+
 ## Live camera is black
 
 | Check | How |
