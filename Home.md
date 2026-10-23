@@ -19,13 +19,14 @@ local WiFi. No cloud and no account are needed.
 | **Control** | Start/pause mowing, send the mower home, and map the lawn automatically |
 | **Schedule** | Weekly mowing days, start time and duration |
 | **Rain delay** | How long to wait for the lawn to dry after rain |
-| **Notifications** | Low battery, mower stuck, rain, camera calibration, docking and charging |
+| **Notifications** | Low battery, mower stuck, rain, camera calibration, docking, charging and mower updates |
 | **Live camera** | The mower's camera with the AI detections, over WebRTC (local network or VPN) |
 | **Nerd metrics** | Blade current/RPM/power, BMS voltage/current/temperature, charge cycles, CPU, RAM, SLAM position |
 | **Camera calibration** | Status of the stereo calibration and a "Recalibrate" button |
 | **Multiple mowers** | Save several mowers and switch between them |
 | **Themes** | System, light and dark, with a "glass" (frosted) look |
 | **In-app updates** | Checks GitHub releases and installs a new APK on Android |
+| **Mower software updates** | Tells you about a new release of the mower software and installs it on the mower |
 
 ---
 
@@ -43,15 +44,16 @@ local WiFi. No cloud and no account are needed.
 7. [Notifications](Notifications)
 8. [Nerd metrics](Nerd-Metrics): every number the mower reports
 9. [Settings and app updates](Settings-and-App-Updates)
-10. [Live camera](Live-Camera)
+10. [Mower software updates](Mower-Software-Updates): new mower versions, installed from the app
+11. [Live camera](Live-Camera)
 
 ### For developers
-11. [Building from source](Building-from-Source): Flutter, signing and the release pipeline
-12. [App architecture](App-Architecture): code layout, data flow and the mower API the app uses
+12. [Building from source](Building-from-Source): Flutter, signing and the release pipeline
+13. [App architecture](App-Architecture): code layout, data flow and the mower API the app uses
 
 ### Help
-13. [Known issues](Known-Issues): what does not work yet, and what has been fixed
-14. [Troubleshooting](Troubleshooting)
+14. [Known issues](Known-Issues): what does not work yet, and what has been fixed
+15. [Troubleshooting](Troubleshooting)
 
 ---
 
