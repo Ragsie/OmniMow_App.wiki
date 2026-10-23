@@ -26,6 +26,7 @@ Each alert can be turned on or off in **Settings → Push Notifications**.
 | **Charging Status** | "The robot is now in the charger and receiving power." | The mower state becomes CHARGING | Off |
 | **Mower Stuck Alerts** | "CRITICAL WARNING: The robot is stuck and requires assistance!" | The mower state becomes STUCK | On |
 | **Rain Alerts** | "Rain Detected!" and "Rain Stopped. Rain delay active for N minutes…" | The rain sensor turns on, and when it turns off with a rain delay set | On |
+| **Mower Software Updates** | "Mower update available" and, after an update you started, "Mower updated" / "Mower update failed" | A new release of the mower software (once per release), and when its installation ends. See [Mower software updates](Mower-Software-Updates) | On |
 
 Each alert fires once per event and fires again the next time the event happens.
 
