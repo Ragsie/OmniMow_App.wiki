@@ -4,7 +4,7 @@ The app tells you when there is a **new version of the mower software** and inst
 with one tap. This is separate from [app updates](Settings-and-App-Updates#app-updates): the app updates
 itself from the app's GitHub releases, the mower updates from the releases of the mower repository.
 
-> Requires the mower software from the `dev` branch of the mower repository (or newer). Older mowers send
+> Requires OmniMow `v2026.10.23-1` or newer on the mower. Older mowers send
 > no `software_update`, and the app shows "Connect to a mower to see its version" or "Unknown".
 
 ## How you find out
@@ -29,8 +29,9 @@ mower.
    installed version, the new one and **What's new** (the release notes).
 3. Tap **Install update**.
 4. The dialog shows a progress bar while the mower installs. The mower checks out the new release, keeps
-   your settings in `omnimow.env`, rebuilds what changed and restarts its services. That can take a
-   while (longer when much has changed), and the app loses the connection to the mower for a moment.
+   your settings in `/etc/omnimow/robot.env`, rebuilds what changed and restarts its services, then
+   reboots by itself (so its motor controllers start fresh). That can take a while (longer when much has
+   changed), and the app loses the connection to the mower until it is back.
 5. The app reconnects by itself and shows a notification: **"Mower updated"** or **"Mower update failed"**
    with the reason.
 

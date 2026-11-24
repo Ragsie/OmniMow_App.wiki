@@ -49,7 +49,7 @@ origin**:
 |-------|----------|
 | Background | A faint technical grid |
 | **Lawn zones** | Outlines of the zones the mower has recorded (from `GET /api/zones`, only enabled zones) |
-| **Dock** | A blue point at the origin (0, 0) |
+| **Dock** | A blue point where the mower saved its charging station (`map.dock`), or at the map origin (0, 0) until it is known |
 | **Route** | A green line through the positions the mower has reported (a new point every 10 cm, max 20,000 points) |
 | **Mower** | A white dot with a green halo and an arrow showing its heading |
 
@@ -74,7 +74,7 @@ origin**:
 
 | Button | Does |
 |--------|------|
-| **▶ / ⏸** (big button) | Starts a mowing mission, or stops the running one (`POST /api/mowing/start` / `stop`) |
+| **▶ / ⏸** (big button) | Starts a mowing mission, or stops the running one or a drive home (`POST /api/mowing/start` / `stop`) |
 | **🏠 Home** | Sends the mower back to the charging station (`POST /api/mowing/return_home`) |
 | **🎥 Live YOLO** | Opens the [live camera](Live-Camera) |
 | **📅 Schedule** | [Weekly schedule](Schedule-and-Rain-Delay) |

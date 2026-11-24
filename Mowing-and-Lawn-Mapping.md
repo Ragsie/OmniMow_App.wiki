@@ -33,13 +33,17 @@ does not have screens for that yet. See
 * **▶** starts a mission (`POST /api/mowing/start`): undock → perimeter passes and stripes in every
   enabled zone → dock.
 * **⏸** stops the running mission (`POST /api/mowing/stop`). Progress is saved on the mower, so the next
-  start continues where it stopped.
+  start continues where it stopped. It also stops the mower while it drives into or out of the dock.
+  While the mower drives home after **🏠 Home**, the big button shows **⏸** too, so you can stop that
+  drive; **▶** is refused until then (mower software from 2026-10-28 or newer).
 * **🏠 Home** sends the mower to the charging station (`POST /api/mowing/return_home`).
 
 During the mission the dashboard shows the state, the progress in percent and the mower's position.
 
 Things the mower does by itself:
 * **Dog in view:** the blade stops and the mower waits until the dog is gone.
+* **No AI vision:** if the mower's AI stops reporting, the blade stays off and the mower waits
+  (state PAUSED, "No AI vision"; mower software from 2026-10-28 or newer).
 * **Low battery:** it drives home, charges and continues.
 * **Rain:** see [Schedule and rain delay](Schedule-and-Rain-Delay).
 

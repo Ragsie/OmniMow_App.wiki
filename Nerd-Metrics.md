@@ -22,6 +22,13 @@ A load bar shows the blade current against 15 A (full bar = 15 A or more).
 | Battery current (A) | `battery.current` (positive while charging) |
 | Battery temperature (°C) | `battery.temperature_celsius` |
 
+## Position
+
+| Value | Source |
+|-------|--------|
+| Robot on the map | `map.robot` (x, y in metres) |
+| Charging station | `map.dock` (where the mower saved it, "Not saved yet" until it has docked or left the dock once), and its distance and direction from the robot (`map.dock_from_robot`: e.g. "3.4 m, 72° left") |
+
 ## Statistics
 
 | Value | Source |

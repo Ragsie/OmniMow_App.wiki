@@ -36,8 +36,9 @@ The message at the bottom of the screen is the mower's answer:
 
 ## The mission stops by itself and the mower goes home
 
-A schedule is saved and the time is outside its slots. See
-[Known issues](Known-Issues#a-saved-schedule-sends-hand-started-missions-home).
+A mission the schedule started is sent home when its slot ends (its progress is kept). On older mower
+software every mission was sent home outside the slots, also one you started yourself: see
+[Known issues](Known-Issues#fixed-in-the-mower-software).
 
 ## The map is empty
 
@@ -56,16 +57,18 @@ The app gets no answer from `GET /api/calibration`. Check the connection and `ap
 * Check that the alert is turned on in **Settings → Push Notifications** and that notifications are
   allowed for OmniMow in the phone's settings.
 * Notifications only arrive while the app is running and connected to the mower.
-* Builds older than the `realease` branch show no notifications at all (see
-  [Known issues](Known-Issues#fixed-on-the-realease-branch)).
+* Builds from before 2026-10-22 show no notifications at all (see
+  [Known issues](Known-Issues#fixed-in-the-releases-since-2026-10-22)).
+* **Docking Updates** and **Charging Status** only appear with an app build from 2026-10-28 or
+  newer: older builds waited for mower states the mower never sends.
 
 ## Updates
 
 | Problem | Fix |
 |---------|-----|
-| "API Error (404). Is the repo name correct?" | The updater cannot read the releases of `Ragsie/OmniMow_App` (older builds check `Ragsie/app_test`, which is private). Install the new APK by hand from the releases page |
-| "OmniMow is up to date!" although there is a new build | The new release was published in another repository than `OmniMow_App`. See [Known issues](Known-Issues#release-builds-and-the-updater-use-different-repositories) |
-| "App not installed" when updating | The new APK is signed with a different key. Uninstall and reinstall (saved mowers are lost) |
+| "API Error (404). Is the repo name correct?" | The updater cannot read the releases of the repository it checks (shown in "Checking for updates in ..."): a private repository, or an old build that checked another repository. Install the new APK by hand from the releases page |
+| "OmniMow is up to date!" although there is a new build | The app only checks the repository it was built in (shown in "Checking for updates in ..."), so a release in another repository is not offered. See [Settings and app updates](Settings-and-App-Updates#builds-from-another-repository) |
+| "App not installed" when updating | The new APK is signed with a different key than the installed app (e.g. a build of your own). Uninstall and reinstall (saved mowers are lost). The releases are all signed with the same key |
 | Android blocks the install | Allow "Install unknown apps" for OmniMow (or your browser) |
 | iOS app stops opening after 7 days | Free Apple ID: re-sign it with Sideloadly/AltStore |
 
@@ -86,7 +89,7 @@ The app gets no answer from `GET /api/calibration`. Check the connection and `ap
 |-------|-----|
 | Same network | The stream only works on the mower's local network or over a VPN (the mower has no STUN/TURN server) |
 | `video_stream` runs on the mower | `docker compose -f ~/omnimow/system_setup/docker-compose.yml ps video_stream`, and its log: `... logs -f video_stream` should say `App connected from <phone-ip>` and `WebRTC connection to <phone-ip>: connected` |
-| The app build asks for video | The log says `Offer from ... has no video section`: the app is older than the `realease` fix (2026-10-22). Update the app |
+| The app build asks for video | The log says `Offer from ... has no video section`: the app is from before 2026-10-22. Update the app |
 | Port 8889 reachable | From a PC on the same network: `curl -i http://<mower-ip>:8889/webrtc` should answer (a WebSocket error is fine; "connection refused" is not) |
 | A camera image exists | **"No camera image"** in the video: `stereo_vision` is down or waiting for its [calibration](Camera-Calibration) |
 | Boxes missing | `depth_fusion` is not running or has no model, or the overlay is off (`OMNIMOW_STREAM_OVERLAY=false`) |

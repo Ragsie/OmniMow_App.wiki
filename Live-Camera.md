@@ -52,8 +52,8 @@ Several phones can watch at the same time; each gets its own connection.
 
 * The mower runs the **`video_stream`** container (see the mower wiki,
   [App and API](https://github.com/Ragsie/OmniMow/wiki/App-and-API#live-video-webrtc)).
-* An app build with the receive-only transceiver (the `realease` branch, 2026-10-22, see
-  [Known issues](Known-Issues#fixed-on-the-realease-branch)).
+* An app build from 2026-10-22 or newer, which asks for video in its offer (see
+  [Known issues](Known-Issues#fixed-in-the-releases-since-2026-10-22)).
 * The phone on the same network as the mower, or on a VPN to it.
 
 If the screen stays black, see [Troubleshooting](Troubleshooting#live-camera-is-black).

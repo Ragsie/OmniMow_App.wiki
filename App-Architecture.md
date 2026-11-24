@@ -18,7 +18,8 @@ lib/
 └── widgets/
     ├── mower_map_painter.dart     # CustomPainter for the SLAM map
     ├── glass_card.dart            # Frosted glass card (BackdropFilter)
-    └── about_credits_dialog.dart  # About & acknowledgements
+    ├── about_credits_dialog.dart  # About & acknowledgements
+    └── mower_update_dialog.dart   # Mower software update dialog (version, release notes, install)
 ```
 
 Main packages: `web_socket_channel`, `http`, `provider`, `shared_preferences`, `flutter_webrtc`,
@@ -69,6 +70,8 @@ All on `http://<mower-ip>:9000` (the mower's `app_backend`, FastAPI):
 | POST | `/api/schedule` | Save the schedule |
 | POST | `/api/schedule/rain_delay` | Rain delay |
 | POST | `/api/schedule/skip_delay` | Skip the rain delay |
+| POST | `/api/software/update` | Install the newest mower software release |
+| POST | `/api/software/check` | Let the mower look for a new release now |
 
 Plus `ws://<mower-ip>:8889/webrtc`, the signaling WebSocket of the mower's `video_stream` service, for
 the [live camera](Live-Camera) (WebRTC; the app's offer has a receive-only video transceiver).
@@ -90,13 +93,18 @@ What the app reads from the WebSocket (fields it does not use are left out):
   "cutter_rpm": 3100,
   "power_consumption": { "drive_motors_current_ampere": 2.1, "cutter_motor_current_ampere": 4.3,
                          "cutter_motor_power_watts": 107.9 },
+  "map":      { "frame": "map", "robot": [3.21, -1.05, 1.571], "dock": [0.0, 0.0, 0.0],
+                "dock_from_robot": { "distance_m": 3.38, "bearing_rad": 1.254 } },
   "statistics": { "total_distance_km": 12.4, "total_runtime_hours": 31.5 },
   "system":   { "cpu_temp_celsius": 51.0, "cpu_load_pct": 38.5,
                 "memory": { "used_mb": 3120, "total_mb": 7680, "used_pct": 40.6 },
                 "wifi": { "dbm": -58, "percentage": 82, "interface": "wlan0" },
                 "rain_detected": false },
   "calibration": { "state": "done", "samples": 30, "needed": 30, "message": "...",
-                   "result": { "rms_stereo": 0.42, "baseline": 0.0601, "focal_px": 412.0 } }
+                   "result": { "rms_stereo": 0.42, "baseline": 0.0601, "focal_px": 412.0 } },
+  "software_update": { "state": "available", "available": true, "installed": "v1.1.0",
+                       "latest": "v1.2.0", "name": "OmniMow v1.2.0", "notes": "...",
+                       "message": "Version v1.2.0 can be installed" }
 }
 ```
 (Example values.) `mission.pose` is `[x, y, yaw]` in metres/radians on the SLAM map, with the charging
@@ -110,9 +118,10 @@ answer to a WebSocket command and is only logged.
 | `mower_list` | Saved mowers, `name\|ip` |
 | `robot_ip` | The mower used last |
 | `theme_mode` | 0 = system, 1 = light, 2 = dark |
-| `notif_battery`, `notif_calibration`, `notif_docking`, `notif_charging`, `notif_stuck`, `notif_rain` | Alert switches |
+| `notif_battery`, `notif_calibration`, `notif_docking`, `notif_charging`, `notif_stuck`, `notif_rain`, `notif_software` | Alert switches |
+| `software_notified_version` | The mower release the app last notified about (one notification per release) |
 | `rain_delay_minutes` | Rain delay |
-| `rain_stopped_at` | When the app last saw the rain stop (for the countdown) |
+| `rain_stopped_at` | When the app last saw the rain stop (its own countdown, used when the mower does not send `system.rain_delay`) |
 
 ## Adding a new value from the mower
 

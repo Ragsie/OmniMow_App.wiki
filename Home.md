@@ -70,7 +70,6 @@ local WiFi. No cloud and no account are needed.
 | Repository | Contents |
 |------------|----------|
 | **[OmniMow_App](https://github.com/Ragsie/OmniMow_App)** | This app (public, the in-app updater checks its releases) |
-| **app_test** (private) | Development of the app. Branch `realease` is the release build with the newest fixes, see [Building from source](Building-from-Source#branches-and-builds) |
 | **[OmniMow](https://github.com/Ragsie/OmniMow)** | The mower software (ROS 2, Docker, AI) including the `app_backend` the app talks to |
 | **[export_setup](https://github.com/Ragsie/export_setup)** | Training and export of the mower's AI model |
 

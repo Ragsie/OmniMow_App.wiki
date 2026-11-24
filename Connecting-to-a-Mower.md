@@ -57,6 +57,6 @@ seconds until it gets through. Meanwhile the Fleet Connection Manager shows the 
 The retries stop when you tap **Disconnect** or connect to another mower. To connect again right away,
 open **Settings → Manage Mowers** and tap **Connect**.
 
-> Automatic reconnect is in builds from the `realease` branch (see
-> [Known issues](Known-Issues#fixed-on-the-realease-branch)). Older builds stay disconnected until you
+> Automatic reconnect is in the releases since 2026-10-22 (see
+> [Known issues](Known-Issues#fixed-in-the-releases-since-2026-10-22)). Older builds stay disconnected until you
 > connect again by hand. See [Troubleshooting](Troubleshooting#cannot-connect).
